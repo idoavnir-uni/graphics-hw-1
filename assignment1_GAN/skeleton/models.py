@@ -99,11 +99,11 @@ class DCDiscriminator(nn.Module):
         # TODO 1.2b – define conv2 through conv5.
         # ---------------------------------------------------------------
 
-        self.conv1 = None
-        self.conv2 = None
-        self.conv3 = None
-        self.conv4 = None
-        self.conv5 = None
+        self.conv1 = conv(3, 32, 4, stride=2, padding=1, norm=norm, activ='relu')
+        self.conv2 = conv(32, 64, 4, stride=2, padding=1, norm=norm, activ='relu')
+        self.conv3 = conv(64, 128, 4, stride=2, padding=1, norm=norm, activ='relu')
+        self.conv4 = conv(128, 256, 4, stride=2, padding=1, norm=norm, activ='relu')
+        self.conv5 = conv(256, 1, 4, stride=2, padding=1, norm=None, activ=None)
 
     def forward(self, x):
         """
@@ -119,7 +119,12 @@ class DCDiscriminator(nn.Module):
         # ---------------------------------------------------------------
         # TODO 1.2b - implement the forward pass.
         # ---------------------------------------------------------------
-        pass
+        out = self.conv1(x)
+        out = self.conv2(out)
+        out = self.conv3(out)
+        out = self.conv4(out)
+        out = self.conv5(out)
+        return out
 
 class DCGenerator(nn.Module):
     """Generator: maps a noise vector z -> 64x64 RGB image.

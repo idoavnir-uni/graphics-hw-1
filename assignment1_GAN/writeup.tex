@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+
+\title{Assignment 1 -- GAN Playground \\ \large Deep Neural Networks for Computer Graphics}
+\author{Ido Avnir}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Task 1.2a -- Padding Derivation}
+
+The output size of a convolutional layer is given by:
+\[
+  O = \frac{I - K + 2P}{S} + 1
+\]
+where $I$ is the input size, $K$ is the kernel size, $S$ is the stride, and $P$ is the padding.
+
+We want to downsample by a factor of 2, so $O = \frac{I}{2}$. Given $K = 4$ and $S = 2$:
+\begin{align*}
+  \frac{I}{2} &= \frac{I - 4 + 2P}{2} + 1 \\[6pt]
+  I &= I - 4 + 2P + 2 \\[6pt]
+  I &= I - 2 + 2P \\[6pt]
+  2 &= 2P \\[6pt]
+  P &= 1
+\end{align*}
+
+Therefore, the padding should be $\boxed{1}$.
+
+\section*{Task 1.7 -- DCGAN W\&B Report}
+
+% TODO: paste your W&B report link here
+Report link:
+
+\section*{Task 2.6 -- CycleGAN W\&B Report}
+
+% TODO: paste your W&B report link here
+Report link:
+
+\section*{Task 2.7 -- Bonus W\&B Report (Optional)}
+
+% TODO: paste your W&B report link here
+Report link:
+
+\end{document}
